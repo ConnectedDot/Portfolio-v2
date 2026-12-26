@@ -62,6 +62,32 @@ This project is built with:
 
 ## How can I deploy this project?
 
+### Cloudflare Workers
+
+The repository includes `wrangler.jsonc` to serve Vite's `dist` directory as
+static assets, with an `index.html` fallback for navigation.
+
+Connect the repository in Cloudflare Workers Builds and use:
+
+- Root directory: `/` (repository root)
+- Build command: `bun run build`
+- Deploy command: `npx wrangler deploy`
+- Worker name: `portfolio-v2` (must match `wrangler.jsonc`)
+
+Commit and push `package.json`, `vite.config.ts`, and `wrangler.jsonc` before
+retrying deployment. The Vite configuration uses `@vitejs/plugin-react` rather
+than the SWC plugin to avoid the native SWC binding failure seen in the
+Cloudflare build environment.
+
+For the contact form, configure these build variables in Cloudflare before
+building: `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and
+`VITE_EMAILJS_PUBLIC_KEY`. `VITE_ADMIN_EMAIL` is optional. Vite embeds `VITE_`
+variables in the public client bundle; use only client-safe values.
+
+To verify locally, run `bun install` followed by `bun run build`.
+
+### Lovable
+
 Simply open [Lovable](https://lovable.dev/projects/1169db3a-30f3-49bc-bd0b-9cda42ae0ebe) and click on Share -> Publish.
 
 ## Can I connect a custom domain to my Lovable project?
